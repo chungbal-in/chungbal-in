@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>청소년 발전소 iN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
+<style>
+  :root{
+    --dark:#233028;
+    --dark-2:#2c3b32;
+    --cream:#d7d9c0;
+    --cream-2:#c9cbb1;
+    --ink-on-cream:#233028;
+    --line-on-dark:rgba(215,217,192,0.28);
+    --line-on-cream:rgba(35,48,40,0.18);
+    --gold:#a8925f;
+    --serif:'Song Myung', serif;
+    --sans:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    --section-pad: clamp(72px, 10vw, 140px);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    color:var(--cream);
+    background:var(--dark);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    letter-spacing:0.16em;
+    font-weight:600;
+    text-transform:uppercase;
+    opacity:0.75;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:currentColor;
+    display:inline-block;
+    flex-shrink:0;
+  }
+  .on-dark .eyebrow{color:var(--cream);}
+  .on-cream .eyebrow{color:var(--dark);}
+
+  h1,h2,h3{font-family:var(--serif); font-weight:400; line-height:1.35;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(35,48,40,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-on-dark);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand svg{width:34px; height:34px;}
+  .brand-text{font-family:var(--serif); font-size:16px; letter-spacing:0.02em;}
+  .brand-text b{font-weight:400;}
+  .brand-text span{display:block; font-family:var(--sans); font-size:10px; letter-spacing:0.14em; opacity:0.65; margin-top:2px;}
+
+  nav ul{display:flex; gap:34px;}
+  nav a{
+    font-size:14px; font-weight:500; opacity:0.85;
+    position:relative; padding:4px 0;
+  }
+  nav a:hover{opacity:1;}
+  nav a::after{
+    content:""; position:absolute; left:0; bottom:-2px;
+    width:0; height:1px; background:var(--cream);
+    transition:width .25s ease;
+  }
+  nav a:hover::after{width:100%;}
+
+  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;}
+  .menu-toggle span{width:22px; height:1.5px; background:var(--cream); display:block;}
+
+  @media(max-width:820px){
+    nav{
+      position:fixed; top:63px; left:0; right:0;
+      background:var(--dark);
+      border-bottom:1px solid var(--line-on-dark);
+      max-height:0; overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    nav.open{max-height:320px;}
+    nav ul{flex-direction:column; gap:0; padding:8px 24px 20px;}
+    nav a{display:block; padding:12px 0; border-bottom:1px solid var(--line-on-dark);}
+    .menu-toggle{display:flex;}
+  }
+
+  /* ---------- SECTION BASE ---------- */
+  section{padding:var(--section-pad) 24px;}
+  .wrap{max-width:1180px; margin:0 auto;}
+  .on-dark{background:var(--dark); color:var(--cream);}
+  .on-cream{background:var(--cream); color:var(--ink-on-cream);}
+
+  .divider{
+    width:100%; height:1px; background:var(--line-on-dark); margin:0;
+  }
+  .on-cream .divider{background:var(--line-on-cream);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding-top:120px;
+    position:relative;
+  }
+  .hero-logo{width:min(220px, 40vw); margin-bottom:8px;}
+  .hero h1{
+    font-size:clamp(28px, 4.2vw, 46px);
+    max-width:780px;
+    margin:28px 0 18px;
+  }
+  .hero p{
+    font-size:16px; opacity:0.75; max-width:520px;
+    margin-bottom:40px;
+  }
+  .scroll-cue{
+    position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    font-size:11px; letter-spacing:0.14em; opacity:0.55;
+  }
+  .scroll-cue .line{width:1px; height:34px; background:var(--cream); animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:0.2;} 50%{opacity:0.8;}}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center;
+  }
+  .about-grid h2{font-size:clamp(24px,3vw,34px); margin-bottom:22px;}
+  .about-grid p{font-size:15.5px; opacity:0.85; margin-bottom:16px;}
+  .about-name{
+    font-family:var(--serif); font-size:20px; margin-bottom:10px; display:block;
+  }
+  .photo-frame{
+    position:relative;
+    border:1px solid var(--line-on-cream);
+    aspect-ratio:4/5;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--cream-2);
+    overflow:hidden;
+  }
+  .photo-frame .corner{
+    position:absolute; width:14px; height:14px; background:var(--dark);
+  }
+  .photo-frame .corner.tl{top:-1px; left:-1px;}
+  .photo-frame .corner.br{bottom:-1px; right:-1px;}
+  .photo-placeholder{
+    text-align:center; padding:24px; opacity:0.55; font-size:13px; line-height:1.7;
+  }
+  .photo-placeholder svg{width:36px; height:36px; margin:0 auto 12px; opacity:0.6;}
+
+  /* ---------- VALUES ---------- */
+  .values-head{max-width:640px; margin-bottom:56px;}
+  .values-head h2{font-size:clamp(24px,3vw,34px);}
+  .value-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-on-dark); border:1px solid var(--line-on-dark);}
+  .value-card{background:var(--dark); padding:40px 32px;}
+  .value-card svg{width:30px; height:30px; margin-bottom:24px; opacity:0.9;}
+  .value-card h3{font-size:19px; margin-bottom:12px;}
+  .value-card p{font-size:14.5px; opacity:0.72;}
+
+  /* ---------- ACTIVITIES ---------- */
+  .activities-head{max-width:640px; margin-bottom:56px;}
+  .activities-head h2{font-size:clamp(24px,3vw,34px);}
+  .act-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:36px;}
+  .act-card{border:1px solid var(--line-on-cream); padding:0;}
+  .act-photo{
+    aspect-ratio:5/4; background:var(--cream-2);
+    display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid var(--line-on-cream);
+  }
+  .act-photo svg{width:34px; height:34px; opacity:0.5;}
+  .act-body{padding:26px 26px 30px;}
+  .act-body h3{font-family:var(--serif); font-size:19px; margin-bottom:10px;}
+  .act-body p{font-size:14px; opacity:0.75; margin-bottom:16px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-size:12px; padding:5px 12px; border:1px solid var(--line-on-cream);
+    opacity:0.8;
+  }
+
+  /* ---------- NEWS ---------- */
+  .news-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+    margin-bottom:48px; flex-wrap:wrap;
+  }
+  .news-head h2{font-size:clamp(24px,3vw,34px);}
+  .news-note{font-size:13px; opacity:0.6; max-width:280px;}
+  .news-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .news-card{border:1px solid var(--line-on-dark);}
+  .news-photo{
+    aspect-ratio:4/3; background:var(--dark-2);
+    display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid var(--line-on-dark);
+  }
+  .news-photo svg{width:28px; height:28px; opacity:0.4;}
+  .news-body{padding:22px 22px 26px;}
+  .news-date{font-size:12px; opacity:0.55; letter-spacing:0.04em; margin-bottom:10px; display:block;}
+  .news-body h3{font-family:var(--serif); font-size:17px; margin-bottom:10px; line-height:1.4;}
+  .news-body p{font-size:13.5px; opacity:0.7;}
+
+  /* ---------- JOIN ---------- */
+  .join-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+  .join-head h2{font-size:clamp(24px,3vw,34px); margin-bottom:16px;}
+  .join-head p{font-size:15px; opacity:0.75;}
+  .join-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:80px;}
+  .join-card{
+    border:1px solid var(--line-on-cream); padding:32px 26px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .join-card svg{width:26px; height:26px;}
+  .join-card h3{font-family:var(--serif); font-size:18px;}
+  .join-card p{font-size:13.5px; opacity:0.75; flex-grow:1;}
+  .join-btn{
+    align-self:flex-start;
+    font-size:13px; font-weight:600; letter-spacing:0.02em;
+    padding:10px 18px; border:1px solid var(--ink-on-cream);
+    transition:background .2s ease, color .2s ease;
+  }
+  .join-btn:hover{background:var(--ink-on-cream); color:var(--cream);}
+
+  footer{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:auto 1fr auto; gap:40px; align-items:start;
+    padding-top:48px; border-top:1px solid var(--line-on-cream);
+  }
+  .footer-stamp{width:74px; height:74px; transform:rotate(-6deg); opacity:0.9;}
+  .footer-mid h4{font-family:var(--serif); font-size:16px; margin-bottom:10px;}
+  .footer-mid p{font-size:13.5px; opacity:0.75; line-height:1.8;}
+  .footer-links{display:flex; flex-direction:column; gap:8px; font-size:13.5px;}
+  .footer-links a{opacity:0.75;}
+  .footer-links a:hover{opacity:1; text-decoration:underline;}
+  .copyright{
+    max-width:1180px; margin:32px auto 0; padding:20px 0 0;
+    font-size:12px; opacity:0.5;
+  }
+
+  @media(max-width:900px){
+    .about-grid{grid-template-columns:1fr; gap:36px;}
+    .about-grid .photo-frame{order:-1; max-width:340px; width:100%; margin:0 auto;}
+    .value-grid{grid-template-columns:1fr;}
+    .act-grid{grid-template-columns:1fr; max-width:420px; margin:0 auto;}
+    .news-grid{grid-template-columns:1fr; max-width:420px; margin:0 auto;}
+    .join-grid{grid-template-columns:1fr; max-width:420px; margin:0 auto;}
+    footer{grid-template-columns:1fr; text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#hero" class="brand">
+      <svg viewBox="0 0 850.5 850.5" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="nonzero" fill="var(--dark)" d="M 0 0 L 850 0 L 850 850 L 0 850 Z M 0 0 "/>
+        <path fill="none" stroke-width="19.996916" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 679.539885 679.154241 L 680.113138 679.154241 L 678.398589 619.733913 L 678.398589 333.492817 L 725.249032 333.492817 L 725.249032 746.000808 L 669.257802 746.000808 L 454.433666 400.339384 L 453.860413 400.339384 L 455.574962 459.759712 L 455.574962 746.000808 L 408.724519 746.000808 L 408.724519 333.492817 L 464.715749 333.492817 Z M 679.539885 679.154241 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+        <path fill-rule="nonzero" fill="var(--cream)" d="M 509.355469 509.066406 L 509.785156 509.066406 L 508.5 464.527344 L 508.5 249.972656 L 543.617188 249.972656 L 543.617188 559.171875 L 501.648438 559.171875 L 340.625 300.078125 L 340.195312 300.078125 L 341.480469 344.617188 L 341.480469 559.171875 L 306.363281 559.171875 L 306.363281 249.972656 L 348.332031 249.972656 Z M 509.355469 509.066406 "/>
+        <path fill="none" stroke-width="19.996916" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 431.467048 333.492817 L 431.467048 746.000808 L 384.616604 746.000808 L 384.616604 333.492817 Z M 431.467048 333.492817 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+        <path fill-rule="nonzero" fill="var(--dark)" d="M 323.410156 249.972656 L 323.410156 559.171875 L 288.292969 559.171875 L 288.292969 249.972656 Z M 323.410156 249.972656 "/>
+        <path fill="none" stroke-width="18.27025" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 384.41336 211.436728 L 437.658185 211.436728 L 437.658185 264.681554 L 384.41336 264.681554 Z M 384.41336 211.436728 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+        <path fill-rule="nonzero" fill="var(--dark)" d="M 288.140625 158.484375 L 328.050781 158.484375 L 328.050781 198.394531 L 288.140625 198.394531 Z M 288.140625 158.484375 "/>
+      </svg>
+      <span class="brand-text"><b>청소년 발전소 iN</b><span>청발인</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#values">핵심가치</a></li>
+        <li><a href="#activities">활동영역</a></li>
+        <li><a href="#news">활동소식</a></li>
+        <li><a href="#join">참여안내</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="hero on-dark">
+  <svg class="hero-logo" viewBox="0 0 850.5 850.5" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="nonzero" fill="var(--dark)" d="M 0 0 L 850 0 L 850 850 L 0 850 Z M 0 0 "/>
+    <path fill="none" stroke-width="19.996916" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 679.539885 679.154241 L 680.113138 679.154241 L 678.398589 619.733913 L 678.398589 333.492817 L 725.249032 333.492817 L 725.249032 746.000808 L 669.257802 746.000808 L 454.433666 400.339384 L 453.860413 400.339384 L 455.574962 459.759712 L 455.574962 746.000808 L 408.724519 746.000808 L 408.724519 333.492817 L 464.715749 333.492817 Z M 679.539885 679.154241 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+    <path fill-rule="nonzero" fill="var(--cream)" d="M 509.355469 509.066406 L 509.785156 509.066406 L 508.5 464.527344 L 508.5 249.972656 L 543.617188 249.972656 L 543.617188 559.171875 L 501.648438 559.171875 L 340.625 300.078125 L 340.195312 300.078125 L 341.480469 344.617188 L 341.480469 559.171875 L 306.363281 559.171875 L 306.363281 249.972656 L 348.332031 249.972656 Z M 509.355469 509.066406 "/>
+    <path fill="none" stroke-width="19.996916" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 431.467048 333.492817 L 431.467048 746.000808 L 384.616604 746.000808 L 384.616604 333.492817 Z M 431.467048 333.492817 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+    <path fill-rule="nonzero" fill="var(--dark)" d="M 323.410156 249.972656 L 323.410156 559.171875 L 288.292969 559.171875 L 288.292969 249.972656 Z M 323.410156 249.972656 "/>
+    <path fill="none" stroke-width="18.27025" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 384.41336 211.436728 L 437.658185 211.436728 L 437.658185 264.681554 L 384.41336 264.681554 Z M 384.41336 211.436728 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+    <path fill-rule="nonzero" fill="var(--dark)" d="M 288.140625 158.484375 L 328.050781 158.484375 L 328.050781 198.394531 L 288.140625 198.394531 Z M 288.140625 158.484375 "/>
+    <path fill="none" stroke-width="1.479161" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 295.981194 908.6693 C 295.981194 906.996442 296.439796 905.38091 297.351791 903.827914 C 298.263785 902.274918 299.608325 900.930378 301.380199 899.799505 C 303.157285 898.663421 305.351282 897.751427 307.962191 897.058311 C 310.578312 896.370407 313.55923 896.026455 316.915368 896.026455 C 320.266296 896.026455 323.247214 896.370407 325.863334 897.058311 C 328.474243 897.751427 330.66824 898.663421 332.445326 899.799505 C 334.217201 900.930378 335.561741 902.274918 336.473735 903.827914 C 337.385729 905.38091 337.844332 906.996442 337.844332 908.6693 L 337.844332 911.629372 C 337.844332 913.354344 337.385729 914.985511 336.473735 916.51245 C 335.561741 918.039389 334.217201 919.373506 332.445326 920.504379 C 330.66824 921.640463 328.474243 922.552457 325.863334 923.240361 C 323.247214 923.933477 320.266296 924.277429 316.915368 924.277429 C 313.55923 924.277429 310.578312 923.933477 307.962191 923.240361 C 305.351282 922.552457 303.157285 921.640463 301.380199 920.504379 C 299.608325 919.373506 298.263785 918.039389 297.351791 916.51245 C 296.439796 914.985511 295.981194 913.354344 295.981194 911.629372 Z M 302.714316 880.788335 C 302.469381 881.429337 301.875282 882.304851 300.937231 883.414879 C 299.999179 884.524906 298.941266 885.572396 297.758279 886.55735 C 296.179227 887.93837 294.417775 889.392349 292.468713 890.924499 C 290.524863 892.451438 288.513264 893.931474 286.44434 895.359396 L 282.155362 890.10631 C 284.521335 888.433452 286.736178 886.791863 288.810314 885.191964 C 290.879238 883.586855 292.583364 882.143298 293.91227 880.861295 C 294.798207 879.975358 295.564282 879.115477 296.205284 878.276443 C 296.846285 877.437408 297.351791 876.572317 297.7218 875.686379 C 298.091809 874.800442 298.362801 873.836334 298.534777 872.804478 C 298.706753 871.76741 298.795347 870.584423 298.795347 869.250306 L 298.795347 867.99436 L 284.078367 867.99436 L 284.078367 861.709417 L 298.795347 861.709417 L 298.795347 853.647389 L 306.190317 853.647389 L 306.190317 861.709417 L 319.943189 861.709417 L 319.943189 867.99436 L 306.190317 867.99436 L 306.190317 868.958468 C 306.190317 870.089341 306.23722 871.115986 306.336236 872.02798 C 306.435253 872.939974 306.622863 873.789431 306.893855 874.576352 C 307.164848 875.368484 307.54528 876.118925 308.040362 876.832886 C 308.530233 877.546847 309.197292 878.276443 310.036327 879.016461 C 311.761299 880.590302 313.585287 882.106818 315.508292 883.560798 C 317.431297 885.019988 319.50022 886.458333 321.720275 887.891467 L 317.577216 893.212302 C 315.654211 891.883396 313.856279 890.575336 312.17821 889.293332 C 310.505352 888.011329 308.78038 886.630309 307.003295 885.155485 C 305.86721 884.217433 304.944794 883.388822 304.230832 882.67486 C 303.516871 881.960899 303.032211 881.33032 302.787276 880.788335 Z M 330.298231 895.062347 L 330.298231 879.38647 L 317.874265 879.38647 L 317.874265 873.096316 L 330.298231 873.096316 L 330.298231 854.163317 L 337.547282 854.163317 L 337.547282 895.062347 Z M 330.66824 909.263399 C 330.66824 908.424364 330.360768 907.574907 329.745824 906.709815 C 329.130879 905.849935 328.23973 905.073437 327.082801 904.380322 C 325.925871 903.692417 324.492737 903.124375 322.793822 902.681407 C 321.089696 902.238438 319.130211 902.014348 316.915368 902.014348 C 314.695314 902.014348 312.735829 902.238438 311.031703 902.681407 C 309.332788 903.124375 307.904866 903.692417 306.742725 904.380322 C 305.585795 905.073437 304.699858 905.849935 304.079702 906.709815 C 303.464757 907.574907 303.157285 908.424364 303.157285 909.263399 L 303.157285 911.040485 C 303.157285 911.874308 303.464757 912.728977 304.079702 913.588857 C 304.699858 914.453949 305.585795 915.230447 306.742725 915.918351 C 307.904866 916.611466 309.332788 917.179508 311.031703 917.622477 C 312.735829 918.065446 314.695314 918.284324 316.915368 918.284324 C 319.130211 918.284324 321.089696 918.065446 322.793822 917.622477 C 324.492737 917.179508 325.925871 916.611466 327.082801 915.918351 C 328.23973 915.230447 329.130879 914.453949 329.745824 913.588857 C 330.360768 912.728977 330.66824 911.874308 330.66824 911.040485 Z M 330.66824 909.263399 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+    <path fill="none" stroke-width="1.479161" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 405.071331 878.792371 C 404.675265 879.631406 403.752848 880.689319 402.298868 881.971322 C 400.844889 883.253325 398.859347 884.686459 396.342244 886.2603 C 394.174303 887.64132 391.881289 889.05882 389.468413 890.512799 C 387.050326 891.97199 384.288286 893.561465 381.182295 895.286437 L 377.560375 889.517422 C 380.515236 887.891467 383.230373 886.359317 385.695363 884.931395 C 388.160353 883.503472 390.625343 881.950476 393.090333 880.272407 C 394.768402 879.136323 396.149422 878.052353 397.233392 877.015285 C 398.317362 875.983429 399.16682 874.899459 399.781764 873.763374 C 400.40192 872.62729 400.818832 871.386978 401.042922 870.026804 C 401.261801 868.671841 401.37124 867.082366 401.37124 865.258377 L 401.37124 858.603426 L 408.771421 858.603426 L 408.771421 865.258377 C 408.771421 867.082366 408.870438 868.671841 409.063259 870.026804 C 409.261292 871.386978 409.683415 872.642925 410.324417 873.799854 C 410.965419 874.956784 411.877413 876.082445 413.0604 877.166416 C 414.243386 878.250386 415.843285 879.45943 417.865306 880.788335 C 420.184377 882.320485 422.498236 883.748408 424.817307 885.077314 C 427.136378 886.411431 429.747287 887.86541 432.655246 889.444463 L 429.106286 895.135306 C 426.344246 893.561465 423.660377 892.018892 421.044257 890.512799 C 418.433348 889.011917 416.015261 887.542304 413.800418 886.114381 C 411.38233 884.587442 409.433268 883.190789 407.953232 881.934842 C 406.478407 880.678896 405.540356 879.631406 405.14429 878.792371 Z M 436.355336 907.043345 L 436.355336 913.255328 L 373.787325 913.255328 L 373.787325 907.043345 L 401.37124 907.043345 L 401.37124 892.399324 L 408.69325 892.399324 L 408.69325 907.043345 Z M 436.355336 907.043345 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+    <path fill="none" stroke-width="1.479161" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 516.74632 902.827326 L 516.74632 880.345367 L 497.443312 880.345367 L 497.443312 874.357474 L 516.74632 874.357474 L 516.74632 868.437329 L 497.443312 868.437329 L 497.443312 862.449435 L 516.74632 862.449435 L 516.74632 854.163317 L 523.922411 854.163317 L 523.922411 902.827326 Z M 478.364393 858.233417 L 478.364393 886.854399 C 481.418271 886.854399 484.195945 886.828342 486.68178 886.78144 C 489.172827 886.729326 491.564858 886.656366 493.857872 886.55735 C 496.150886 886.458333 498.454322 886.301991 500.773393 886.077901 C 503.092464 885.853811 505.630413 885.572396 508.392453 885.228444 L 509.132471 891.289297 C 506.469448 891.63846 503.926287 891.930298 501.513411 892.180445 C 499.095324 892.425381 496.468781 892.623414 493.633782 892.769333 C 490.798783 892.920463 487.583352 893.01948 483.982278 893.066383 C 480.386415 893.118496 476.118282 893.139342 471.188302 893.139342 L 471.188302 858.233417 Z M 488.646476 915.256504 L 525.329488 915.256504 L 525.329488 921.614406 L 481.324466 921.614406 L 481.324466 900.461352 L 488.646476 900.461352 Z M 488.646476 915.256504 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+    <path fill="none" stroke-width="1.479161" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 616.440311 922.797392 L 616.440311 904.458493 L 651.127358 904.458493 L 651.127358 898.168338 L 616.070302 898.168338 L 616.070302 892.107486 L 658.298238 892.107486 L 658.298238 910.373426 L 623.616402 910.373426 L 623.616402 916.731328 L 660.221242 916.731328 L 660.221242 922.797392 Z M 607.935314 886.187341 L 607.935314 856.159281 L 615.111405 856.159281 L 615.111405 865.998396 L 631.970269 865.998396 L 631.970269 856.159281 L 639.14636 856.159281 L 639.14636 886.187341 Z M 667.991433 874.357474 L 658.298238 874.357474 L 658.298238 888.553314 L 651.054398 888.553314 L 651.054398 854.163317 L 658.298238 854.163317 L 658.298238 867.99436 L 667.991433 867.99436 Z M 615.111405 880.126488 L 631.970269 880.126488 L 631.970269 871.986289 L 615.111405 871.986289 Z M 615.111405 880.126488 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+    <path fill="none" stroke-width="1.479161" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 719.610303 881.012425 C 719.365367 881.653427 718.760845 882.513307 717.801949 883.602489 C 716.83784 884.686459 715.79035 885.744372 714.659477 886.78144 C 713.080425 888.209362 711.318973 889.678976 709.369911 891.179857 C 707.420849 892.685951 705.414462 894.150353 703.340327 895.583486 L 699.051348 890.3304 C 701.417322 888.652331 703.663433 887.000318 705.784471 885.374363 C 707.900298 883.748408 709.604424 882.320485 710.886427 881.085385 C 711.772364 880.24635 712.522805 879.407316 713.142961 878.573492 C 713.757906 877.734458 714.247777 876.858943 714.617786 875.946949 C 714.987795 875.034955 715.258788 874.034367 715.435975 872.950397 C 715.607951 871.866427 715.691334 870.657383 715.691334 869.328477 L 715.691334 864.815409 L 701.344362 864.815409 L 701.344362 858.530466 L 736.547337 858.530466 L 736.547337 864.815409 L 723.086303 864.815409 L 723.086303 869.031428 C 723.086303 871.397401 723.33645 873.356886 723.826322 874.909881 C 724.321404 876.462877 725.358472 877.932491 726.932313 879.308299 C 728.709399 880.887352 730.559444 882.393445 732.482449 883.821367 C 734.405454 885.24929 736.448321 886.682423 738.621473 888.110346 L 734.478413 893.436392 C 732.555409 892.107486 730.757477 890.799426 729.079408 889.517422 C 727.401339 888.235419 725.676367 886.854399 723.899281 885.374363 C 722.768408 884.436312 721.84078 883.612912 721.126819 882.89895 C 720.412858 882.184989 719.933409 881.55441 719.688474 881.012425 Z M 747.345348 902.754366 L 747.345348 877.833474 L 734.775463 877.833474 L 734.775463 871.54332 L 747.345348 871.54332 L 747.345348 854.163317 L 754.594399 854.163317 L 754.594399 902.754366 Z M 719.318465 915.256504 L 756.001476 915.256504 L 756.001476 921.614406 L 711.996454 921.614406 L 711.996454 898.835397 L 719.318465 898.835397 Z M 719.318465 915.256504 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+    <path fill="none" stroke-width="1.479161" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 822.118447 878.792371 C 821.722381 879.631406 820.799964 880.689319 819.345985 881.971322 C 817.892006 883.253325 815.906464 884.686459 813.38936 886.2603 C 811.22142 887.64132 808.928406 889.05882 806.510319 890.512799 C 804.097443 891.97199 801.335403 893.561465 798.229412 895.286437 L 794.607492 889.517422 C 797.562353 887.891467 800.27749 886.359317 802.74248 884.931395 C 805.20747 883.503472 807.67246 881.950476 810.13745 880.272407 C 811.815519 879.136323 813.191327 878.052353 814.280509 877.015285 C 815.364479 875.983429 816.213937 874.899459 816.828881 873.763374 C 817.443826 872.62729 817.865949 871.386978 818.084828 870.026804 C 818.308918 868.671841 818.418357 867.082366 818.418357 865.258377 L 818.418357 858.603426 L 825.813327 858.603426 L 825.813327 865.258377 C 825.813327 867.082366 825.912343 868.671841 826.110376 870.026804 C 826.308409 871.386978 826.730532 872.642925 827.371534 873.799854 C 828.012536 874.956784 828.92453 876.082445 830.107516 877.166416 C 831.290503 878.250386 832.890401 879.45943 834.912423 880.788335 C 837.231494 882.320485 839.545353 883.748408 841.864424 885.077314 C 844.183495 886.411431 846.794404 887.86541 849.702363 889.444463 L 846.153402 895.135306 C 843.391363 893.561465 840.707494 892.018892 838.091374 890.512799 C 835.480465 889.011917 833.062378 887.542304 830.847535 886.114381 C 828.429447 884.587442 826.480385 883.190789 825.000349 881.934842 C 823.525524 880.678896 822.587473 879.631406 822.191407 878.792371 Z M 853.402453 907.043345 L 853.402453 913.255328 L 790.834442 913.255328 L 790.834442 907.043345 L 818.418357 907.043345 L 818.418357 892.399324 L 825.740367 892.399324 L 825.740367 907.043345 Z M 853.402453 907.043345 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+  </svg>
+  <h1>청소년이 직접 만드는,<br>건강한 민주시민 문화의 공간</h1>
+  <p>청소년 발전소 iN(청발인)은 세미나부터 동아리, 토론회, 수련회까지 — 청소년의 자발적인 참여로 만들어가는 문화·인권 활동을 지원합니다.</p>
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="on-cream">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">단체 소개</span>
+      <h2>21세기를 이끌어갈 청소년,<br>건전한 민주시민으로</h2>
+      <p>청소년 발전소 iN은 지역 청소년들의 건강한 문화활동을 개발·지원하고, 자발적인 참여를 이끌어내는 단체입니다.</p>
+      <p>21세기 국가의 미래인 청소년들이 건전한 민주시민으로 성장할 수 있도록 돕고, 청소년 인권에 대한 토론과 대안을 함께 제시하며 국가의 발전과 안정에 기여하고자 합니다.</p>
+    </div>
+    <div class="photo-frame">
+      <span class="corner tl"></span><span class="corner br"></span>
+      <img src="photos/about-rep.jpg" alt="대표님이 학생들에게 청발인 소개 세미나를 진행하는 모습" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES ============ -->
+<section id="values" class="on-dark">
+  <div class="wrap">
+    <div class="values-head">
+      <span class="eyebrow">핵심 가치</span>
+      <h2>청발인이 지키는 세 가지 원칙</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5h9a3 3 0 013 3v11H7a3 3 0 01-3-3V5z"/><path d="M20 5h-1a3 3 0 00-3 3v11h4V5z"/></svg>
+        <h3>문화활동 개발·지원</h3>
+        <p>청소년이 즐기고 배우는 건강한 문화 프로그램을 개발하고, 실제로 운영될 수 있도록 지원합니다.</p>
+      </div>
+      <div class="value-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.9 6.7 19l1-5.8-4.2-4.1 5.9-.8L12 3z"/></svg>
+        <h3>자발적 참여</h3>
+        <p>시켜서가 아니라 스스로 나서는 청소년을 지지합니다. 참여의 동기는 늘 청소년 자신에게서 시작됩니다.</p>
+      </div>
+      <div class="value-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h13a3 3 0 013 3v7a3 3 0 01-3 3H9l-5 4V4z"/></svg>
+        <h3>청소년 인권</h3>
+        <p>청소년의 목소리로 사회를 토론하고, 관념적 구호가 아닌 실질적인 대안을 함께 제안합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIVITIES ============ -->
+<section id="activities" class="on-cream">
+  <div class="wrap">
+    <div class="activities-head">
+      <span class="eyebrow">주요 활동 영역</span>
+      <h2>배움, 만듦, 그리고 함께하는 시간</h2>
+    </div>
+    <div class="act-grid">
+      <div class="act-card">
+        <div class="act-photo">
+          <img src="photos/news-assembly.jpg" alt="학생들이 국회 도서관 대강당에서 모의국회 토론회를 진행하는 모습" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="act-body">
+          <h3>배움과 토론</h3>
+          <p>사회를 이해하고, 직접 의견을 말하는 훈련의 장. 세미나·강의와 모의국회 토론회로 이어집니다.</p>
+          <div class="tags"><span class="tag">세미나·강의</span><span class="tag">모의국회 토론회</span></div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-photo">
+          <img src="photos/act-club.jpg" alt="동아리 단체 티셔츠를 입고 뒷모습으로 선 학생들" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="act-body">
+          <h3>동아리 활동</h3>
+          <p>각자의 재능과 관심사로 만드는 자발적인 모임. 원하는 동아리를 선택해 꾸준히 참여할 수 있습니다.</p>
+          <div class="tags"><span class="tag">밴드</span><span class="tag">뮤지컬</span><span class="tag">봉사활동</span><span class="tag">수공예</span><span class="tag">댄스</span></div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-photo">
+          <img src="photos/act-camping.jpg" alt="캠핑장 모닥불 앞에 둘러앉은 학생들" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="act-body">
+          <h3>함께하는 시간</h3>
+          <p>일상을 벗어나 유대감을 쌓는 공동체 활동. 수련회와 캠핑으로 서로를 더 깊이 알아갑니다.</p>
+          <div class="tags"><span class="tag">수련회</span><span class="tag">캠핑</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section id="news" class="on-dark">
+  <div class="wrap">
+    <div class="news-head">
+      <div>
+        <span class="eyebrow">활동 소식</span>
+        <h2>최근 청발인의 하루</h2>
+      </div>
+      <p class="news-note">학생들의 초상권 보호를 위해 사진은 동의받은 컷 위주로 제한적으로 게시합니다.</p>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-photo"><img src="photos/news-assembly.jpg" alt="국회도서관 대강당에서 열린 청소년 모의국회 현장" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="news-body">
+          <span class="news-date">활동 후기</span>
+          <h3>모의국회 토론회 — "특목고 폐지, 법안으로 다시 보다"</h3>
+          <p>국회도서관 대강당에서 학생들이 직접 의원이 되어 특목고 폐지 법안을 두고 찬반 토론을 벌였습니다.</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-photo"><img src="photos/act-retreat.jpg" alt="수련회에서 손을 잡고 원을 그리며 걷는 학생들" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="news-body">
+          <span class="news-date">활동 후기</span>
+          <h3>여름 수련회 — 함께 손잡고 걸은 시간</h3>
+          <p>넓은 잔디 운동장에서 다 함께 원을 그리며 걷고, 밤에는 모닥불 앞에 둘러앉아 하루를 마무리했습니다.</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-photo"><img src="photos/news-dance.jpg" alt="2025 고양 유스 컬처페스티벌 무대에서 공연하는 댄스 동아리" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="news-body">
+          <span class="news-date">활동 후기</span>
+          <h3>동아리 무대, 2025 고양 유스 컬처페스티벌</h3>
+          <p>댄스 동아리가 지역 축제 무대에 올라 그동안 연습한 무대를 선보였습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section id="join" class="on-cream">
+  <div class="wrap">
+    <div class="join-head">
+      <span class="eyebrow">참여 안내</span>
+      <h2>청발인과 함께하는 방법</h2>
+      <p>회원 가입부터 동아리 지원, 단발성 행사 참가까지 — 원하는 방식으로 참여할 수 있습니다.</p>
+    </div>
+    <div class="join-grid">
+      <div class="join-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
+        <h3>회원으로 함께하기</h3>
+        <p>청발인의 정식 회원으로 등록하고, 모든 프로그램에 우선 안내를 받아보세요.</p>
+        <a href="#" class="join-btn">가입 신청</a>
+      </div>
+      <div class="join-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+        <h3>동아리 지원하기</h3>
+        <p>밴드, 뮤지컬, 봉사활동, 수공예, 댄스 중 관심 있는 동아리를 선택해 지원할 수 있습니다.</p>
+        <a href="#" class="join-btn">동아리 보기</a>
+      </div>
+      <div class="join-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/></svg>
+        <h3>행사 참가 신청</h3>
+        <p>세미나, 모의국회, 수련회 등 단발성 행사에 참가 신청서를 통해 참여합니다.</p>
+        <a href="#" class="join-btn">일정 보기</a>
+      </div>
+    </div>
+
+    <footer>
+      <svg class="footer-stamp" viewBox="0 0 850.5 850.5" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="nonzero" fill="var(--dark)" d="M 0 0 L 850 0 L 850 850 L 0 850 Z M 0 0 "/>
+        <path fill="none" stroke-width="19.996916" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 679.539885 679.154241 L 680.113138 679.154241 L 678.398589 619.733913 L 678.398589 333.492817 L 725.249032 333.492817 L 725.249032 746.000808 L 669.257802 746.000808 L 454.433666 400.339384 L 453.860413 400.339384 L 455.574962 459.759712 L 455.574962 746.000808 L 408.724519 746.000808 L 408.724519 333.492817 L 464.715749 333.492817 Z M 679.539885 679.154241 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+        <path fill-rule="nonzero" fill="var(--cream)" d="M 509.355469 509.066406 L 509.785156 509.066406 L 508.5 464.527344 L 508.5 249.972656 L 543.617188 249.972656 L 543.617188 559.171875 L 501.648438 559.171875 L 340.625 300.078125 L 340.195312 300.078125 L 341.480469 344.617188 L 341.480469 559.171875 L 306.363281 559.171875 L 306.363281 249.972656 L 348.332031 249.972656 Z M 509.355469 509.066406 "/>
+        <path fill="none" stroke-width="19.996916" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 431.467048 333.492817 L 431.467048 746.000808 L 384.616604 746.000808 L 384.616604 333.492817 Z M 431.467048 333.492817 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+        <path fill-rule="nonzero" fill="var(--dark)" d="M 323.410156 249.972656 L 323.410156 559.171875 L 288.292969 559.171875 L 288.292969 249.972656 Z M 323.410156 249.972656 "/>
+        <path fill="none" stroke-width="18.27025" stroke-linecap="butt" stroke-linejoin="round" stroke="var(--cream)" stroke-miterlimit="10" d="M 384.41336 211.436728 L 437.658185 211.436728 L 437.658185 264.681554 L 384.41336 264.681554 Z M 384.41336 211.436728 " transform="matrix(0.749559, 0, 0, 0.749559, 0, 0)"/>
+        <path fill-rule="nonzero" fill="var(--dark)" d="M 288.140625 158.484375 L 328.050781 158.484375 L 328.050781 198.394531 L 288.140625 198.394531 Z M 288.140625 158.484375 "/>
+      </svg>
+      <div class="footer-mid">
+        <h4>청소년 발전소 iN</h4>
+        <p>대표 강민 · 고유번호 317-80-25987<br>주소: 경기도 고양시 덕양구 삼송로 222, 278호</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">카카오톡 채널 문의</a>
+        <a href="mailto:info@chungbalin.org">info@chungbalin.org</a>
+        <a href="#">인스타그램</a>
+      </div>
+    </footer>
+    <p class="copyright">© 2026 청소년 발전소 iN. All rights reserved.</p>
+  </div>
+</section>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+</script>
+</body>
+</html>
